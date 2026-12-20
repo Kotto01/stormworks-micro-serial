@@ -1,0 +1,9 @@
+# generated bundles (make bundle regenerates them)
+dist/
+
+# crosscheck outputs
+tests/results_*.json
+
+# python
+__pycache__/
+*.pyc

@@ -1,0 +1,606 @@
+{
+ "spec": "SCS-8",
+ "version": "1.0.0",
+ "generator": "python/scs8.py",
+ "note": "All multi-byte integers big-endian; floats IEEE-754 binary32. CRC-8: poly 0x07, init 0x00, MSB-first, no reflect, no xorout.",
+ "crc": [
+  {
+   "input": "",
+   "crc": 0
+  },
+  {
+   "input": "41",
+   "crc": 192
+  },
+  {
+   "input": "53746f726d776f726b73",
+   "crc": 242
+  },
+  {
+   "input": "0000000000000000000000000000000000000000000000000000000000000000",
+   "crc": 0
+  },
+  {
+   "input": "aa010203040506",
+   "crc": 87
+  },
+  {
+   "input": "0102030405",
+   "crc": 188
+  }
+ ],
+ "frames": [
+  {
+   "name": "heartbeat",
+   "build": {
+    "dst": 1,
+    "src": 2,
+    "type": 2,
+    "seq": 0,
+    "payload": "",
+    "flags": 0
+   },
+   "hex": "aa010202000000b9",
+   "parse": {
+    "dst": 1,
+    "src": 2,
+    "type": 2,
+    "seq": 0,
+    "length": 0,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": ""
+   }
+  },
+  {
+   "name": "hello_broadcast",
+   "build": {
+    "dst": 255,
+    "src": 2,
+    "type": 1,
+    "seq": 1,
+    "payload": "020001",
+    "flags": 0
+   },
+   "hex": "aaff02010103000200019e",
+   "parse": {
+    "dst": 255,
+    "src": 2,
+    "type": 1,
+    "seq": 1,
+    "length": 3,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "020001"
+   }
+  },
+  {
+   "name": "telemetry_tlv",
+   "build": {
+    "dst": 1,
+    "src": 2,
+    "type": 3,
+    "seq": 42,
+    "payload": "100204d2200441ac0000010400000e10",
+    "flags": 0
+   },
+   "hex": "aa0102032a1000100204d2200441ac0000010400000e102a",
+   "parse": {
+    "dst": 1,
+    "src": 2,
+    "type": 3,
+    "seq": 42,
+    "length": 16,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "100204d2200441ac0000010400000e10"
+   }
+  },
+  {
+   "name": "telemetry_ackreq",
+   "build": {
+    "dst": 1,
+    "src": 3,
+    "type": 3,
+    "seq": 1,
+    "payload": "030101",
+    "flags": 1
+   },
+   "hex": "aa0103030103010301012a",
+   "parse": {
+    "dst": 1,
+    "src": 3,
+    "type": 3,
+    "seq": 1,
+    "length": 3,
+    "flags": 1,
+    "ack_req": true,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "030101"
+   }
+  },
+  {
+   "name": "text_fragment",
+   "build": {
+    "dst": 1,
+    "src": 3,
+    "type": 8,
+    "seq": 5,
+    "payload": "07000148454c4c4f20485542",
+    "flags": 0
+   },
+   "hex": "aa010308050c0007000148454c4c4f20485542f8",
+   "parse": {
+    "dst": 1,
+    "src": 3,
+    "type": 8,
+    "seq": 5,
+    "length": 12,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "07000148454c4c4f20485542"
+   }
+  },
+  {
+   "name": "ring_forwarded",
+   "build": {
+    "dst": 1,
+    "src": 2,
+    "type": 3,
+    "seq": 16,
+    "payload": "01040000003c",
+    "flags": 10
+   },
+   "hex": "aa01020310060a01040000003ce9",
+   "parse": {
+    "dst": 1,
+    "src": 2,
+    "type": 3,
+    "seq": 16,
+    "length": 6,
+    "flags": 10,
+    "ack_req": false,
+    "forwarded": true,
+    "hops": 2,
+    "payload": "01040000003c"
+   }
+  },
+  {
+   "name": "max_payload",
+   "build": {
+    "dst": 1,
+    "src": 2,
+    "type": 8,
+    "seq": 255,
+    "payload": "101112131415161718191a1b1c1d1e1f2021222324252627",
+    "flags": 0
+   },
+   "hex": "aa010208ff1800101112131415161718191a1b1c1d1e1f20212223242526272a",
+   "parse": {
+    "dst": 1,
+    "src": 2,
+    "type": 8,
+    "seq": 255,
+    "length": 24,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "101112131415161718191a1b1c1d1e1f2021222324252627"
+   }
+  },
+  {
+   "name": "ack",
+   "build": {
+    "dst": 2,
+    "src": 1,
+    "type": 6,
+    "seq": 2,
+    "payload": "2a",
+    "flags": 0
+   },
+   "hex": "aa0201060201002a25",
+   "parse": {
+    "dst": 2,
+    "src": 1,
+    "type": 6,
+    "seq": 2,
+    "length": 1,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "2a"
+   }
+  },
+  {
+   "name": "request_ping",
+   "build": {
+    "dst": 1,
+    "src": 2,
+    "type": 4,
+    "seq": 7,
+    "payload": "01",
+    "flags": 1
+   },
+   "hex": "aa0102040701010176",
+   "parse": {
+    "dst": 1,
+    "src": 2,
+    "type": 4,
+    "seq": 7,
+    "length": 1,
+    "flags": 1,
+    "ack_req": true,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "01"
+   }
+  },
+  {
+   "name": "response",
+   "build": {
+    "dst": 2,
+    "src": 1,
+    "type": 5,
+    "seq": 8,
+    "payload": "010400000078",
+    "flags": 0
+   },
+   "hex": "aa02010508060001040000007894",
+   "parse": {
+    "dst": 2,
+    "src": 1,
+    "type": 5,
+    "seq": 8,
+    "length": 6,
+    "flags": 0,
+    "ack_req": false,
+    "forwarded": false,
+    "hops": 0,
+    "payload": "010400000078"
+   }
+  }
+ ],
+ "numeric": [
+  {
+   "codec": "u8",
+   "value": 0,
+   "hex": "00"
+  },
+  {
+   "codec": "u8",
+   "value": 1,
+   "hex": "01"
+  },
+  {
+   "codec": "u8",
+   "value": 127,
+   "hex": "7f"
+  },
+  {
+   "codec": "u8",
+   "value": 128,
+   "hex": "80"
+  },
+  {
+   "codec": "u8",
+   "value": 255,
+   "hex": "ff"
+  },
+  {
+   "codec": "u16",
+   "value": 0,
+   "hex": "0000"
+  },
+  {
+   "codec": "u16",
+   "value": 1,
+   "hex": "0001"
+  },
+  {
+   "codec": "u16",
+   "value": 255,
+   "hex": "00ff"
+  },
+  {
+   "codec": "u16",
+   "value": 256,
+   "hex": "0100"
+  },
+  {
+   "codec": "u16",
+   "value": 1234,
+   "hex": "04d2"
+  },
+  {
+   "codec": "u16",
+   "value": 65535,
+   "hex": "ffff"
+  },
+  {
+   "codec": "s16",
+   "value": -32768,
+   "hex": "8000"
+  },
+  {
+   "codec": "s16",
+   "value": -1,
+   "hex": "ffff"
+  },
+  {
+   "codec": "s16",
+   "value": 0,
+   "hex": "0000"
+  },
+  {
+   "codec": "s16",
+   "value": 1,
+   "hex": "0001"
+  },
+  {
+   "codec": "s16",
+   "value": 32767,
+   "hex": "7fff"
+  },
+  {
+   "codec": "u32",
+   "value": 0,
+   "hex": "00000000"
+  },
+  {
+   "codec": "u32",
+   "value": 1,
+   "hex": "00000001"
+  },
+  {
+   "codec": "u32",
+   "value": 3600,
+   "hex": "00000e10"
+  },
+  {
+   "codec": "u32",
+   "value": 4294967295,
+   "hex": "ffffffff"
+  },
+  {
+   "codec": "s32",
+   "value": -2147483648,
+   "hex": "80000000"
+  },
+  {
+   "codec": "s32",
+   "value": -1,
+   "hex": "ffffffff"
+  },
+  {
+   "codec": "s32",
+   "value": 0,
+   "hex": "00000000"
+  },
+  {
+   "codec": "s32",
+   "value": 1,
+   "hex": "00000001"
+  },
+  {
+   "codec": "s32",
+   "value": 2147483647,
+   "hex": "7fffffff"
+  },
+  {
+   "codec": "f32",
+   "value": 0.0,
+   "hex": "00000000"
+  },
+  {
+   "codec": "f32",
+   "value": 1.0,
+   "hex": "3f800000"
+  },
+  {
+   "codec": "f32",
+   "value": -1.0,
+   "hex": "bf800000"
+  },
+  {
+   "codec": "f32",
+   "value": 0.5,
+   "hex": "3f000000"
+  },
+  {
+   "codec": "f32",
+   "value": -2.5,
+   "hex": "c0200000"
+  },
+  {
+   "codec": "f32",
+   "value": 100.25,
+   "hex": "42c88000"
+  },
+  {
+   "codec": "f32",
+   "value": 1e+38,
+   "hex": "7e967699"
+  },
+  {
+   "codec": "f32",
+   "value": 1.401298464324817e-45,
+   "hex": "00000001"
+  },
+  {
+   "codec": "f32",
+   "value": 7.006492321624085e-46,
+   "hex": "00000000"
+  },
+  {
+   "codec": "f32",
+   "value": "inf",
+   "hex": "7f800000"
+  },
+  {
+   "codec": "f32",
+   "value": "-inf",
+   "hex": "ff800000"
+  }
+ ],
+ "tlv_encode": [
+  {
+   "tag": 16,
+   "vtype": "u16",
+   "value": 1234,
+   "payload": "100204d2"
+  },
+  {
+   "tag": 1,
+   "vtype": "u32",
+   "value": 3600,
+   "payload": "010400000e10"
+  },
+  {
+   "tag": 32,
+   "vtype": "f32",
+   "value": 21.5,
+   "payload": "200441ac0000"
+  },
+  {
+   "tag": 64,
+   "vtype": "ascii",
+   "value": "FUEL",
+   "payload": "40044655454c"
+  },
+  {
+   "tag": 3,
+   "vtype": "u8",
+   "value": 1,
+   "payload": "030101"
+  }
+ ],
+ "tlv_decode": [
+  {
+   "stream": "100204d2",
+   "decoded": [
+    {
+     "tag": 16,
+     "value": 1234
+    }
+   ]
+  },
+  {
+   "stream": "010400000e102004c0980000",
+   "decoded": [
+    {
+     "tag": 1,
+     "value": 3600
+    },
+    {
+     "tag": 32,
+     "value": -4.75
+    }
+   ]
+  },
+  {
+   "stream": "40024f4b",
+   "decoded": [
+    {
+     "tag": 64,
+     "value": "OK"
+    }
+   ]
+  },
+  {
+   "stream": "99020007",
+   "decoded": [
+    {
+     "tag": 153,
+     "value_hex": "0007"
+    }
+   ]
+  }
+ ],
+ "text_split": [
+  {
+   "name": "short",
+   "msgid": 7,
+   "text": "HELLO HUB",
+   "fragments": [
+    "07000148454c4c4f20485542"
+   ]
+  },
+  {
+   "name": "empty",
+   "msgid": 0,
+   "text": "",
+   "fragments": [
+    "000001"
+   ]
+  },
+  {
+   "name": "exact21",
+   "msgid": 1,
+   "text": "AAAAAAAAAAAAAAAAAAAAA",
+   "fragments": [
+    "010001414141414141414141414141414141414141414141"
+   ]
+  },
+  {
+   "name": "multi22",
+   "msgid": 2,
+   "text": "BBBBBBBBBBBBBBBBBBBBBB",
+   "fragments": [
+    "020002424242424242424242424242424242424242424242",
+    "02010242"
+   ]
+  },
+  {
+   "name": "multi45",
+   "msgid": 3,
+   "text": "The quick brown fox jumps over the lazy dog!",
+   "fragments": [
+    "03000354686520717569636b2062726f776e20666f78206a",
+    "030103756d7073206f76657220746865206c617a7920646f",
+    "0302036721"
+   ]
+  }
+ ],
+ "text_join": {
+  "fragments": [
+   "03000354686520717569636b2062726f776e20666f78206a",
+   "030103756d7073206f76657220746865206c617a7920646f",
+   "0302036721"
+  ],
+  "msgid": 3,
+  "text": "The quick brown fox jumps over the lazy dog!"
+ },
+ "errors": [
+  {
+   "name": "bad_sync",
+   "hex": "ab0102032a0400100204d2ae",
+   "reason": "sync"
+  },
+  {
+   "name": "bad_crc",
+   "hex": "aa0102032a0400100204d2af",
+   "reason": "crc"
+  },
+  {
+   "name": "len_overflow",
+   "hex": "aa0102030019000000000000000000000000000000000000000000000000000007",
+   "reason": "length"
+  },
+  {
+   "name": "truncated",
+   "hex": "aa0102032a0400100204",
+   "reason": "truncated"
+  }
+ ]
+}
